@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xgo Music — Your Spotify Library</title>
-<!-- Xgo Music v2 v1.0.0 — US$19 one-off. Real Spotify player: all music, podcasts, episodes, audiobooks and shows come from Spotify via the Spotify Web API. No audio files are included. -->
+<!-- Xgo Music v2 v1.0.0 — A$20/month subscription. Real Spotify player: all music, podcasts, episodes, audiobooks and shows come from Spotify via the Spotify Web API. No audio files are included. -->
 <style>
 :root{--bg:#121212;--bg2:#181818;--bg3:#242424;--sidebar:#000;--card:#1a1a1a;--text:#fff;--muted:#b3b3b3;--muted2:#6a6a6a;--green:#1db954;--aussie:#00843d;--gold:#ffcd00;--radius:8px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -258,7 +258,14 @@ function showView(v){
   if(v==="home"){
     document.getElementById("navHome").classList.add("active");
     const snap=!token;
-    m.innerHTML='<h1>Good evening</h1><p class="sub">'+(snap?"Snapshot of Joel\'s real Spotify library — 10 Dec 2026. Connect Spotify for live data.":"Your real Spotify library, live.")+'</p>'
+    m.innerHTML='<h1>Good evening</h1><section id="xgo-subscribe" aria-label="Subscribe with Stripe or PayPal" style="max-width:960px;margin:14px auto;padding:14px 16px;border:1px solid rgba(255,201,71,.55);border-radius:16px;background:rgba(10,22,40,.88);color:#eef6ff;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box">
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<a href="https://buy.stripe.com/7sY14nbvdgUp8IebJM33W00" target="_blank" rel="noopener noreferrer" data-xgo-payment-provider="stripe" title="Subscribe safely on Stripe — A$20/month" style="flex:1 1 220px;max-width:360px;padding:13px 16px;border:0;border-radius:12px;background:#635bff;color:#fff;font-weight:800;cursor:pointer;opacity:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;box-sizing:border-box">💳 Subscribe with Stripe — A$20/month</a>
+<button type="button" disabled aria-disabled="true" data-xgo-payment-provider="paypal" title="PayPal subscription checkout is being set up" style="flex:1 1 220px;max-width:360px;padding:13px 16px;border:0;border-radius:12px;background:#ffc439;color:#111;font-weight:800;cursor:not-allowed;opacity:.75">🅿️ Subscribe with PayPal — A$20/month</button>
+</div>
+<p style="margin:10px 0 0;font-size:13px;line-height:1.45;color:#cfe3ff">Subscription only — software package + app included in the A$20/month subscription. Stripe checkout is live — tap Subscribe with Stripe to pay safely on Stripe. PayPal checkout is still being set up, so that button is not live yet and takes no payment. Pay only on Stripe checkout (or PayPal once live) — never by bank transfer, gift card or code — and cancel any time with Stripe or PayPal. No card details are entered in this app.</p>
+</section>
+<p class="sub">'+(snap?"Snapshot of Joel\'s real Spotify library — 10 Dec 2026. Connect Spotify for live data.":"Your real Spotify library, live.")+'</p>'
     +'<div class="notice"><b>Real Spotify.</b> Every track, album, artist, playlist, podcast, episode, audiobook and show here is Spotify\'s catalogue, played through Spotify on your active device. No audio files are included, nothing is downloaded, nothing is copied.</div>'
     +'<h2>Your Playlists</h2><div class="grid">'+(lib.playlists.slice(0,8).map(card).join("")||'<p class="sub">No playlists yet.</p>')+'</div>'
     +'<h2>Your Albums</h2><div class="grid">'+(lib.albums.slice(0,6).map(card).join("")||'<p class="sub">No saved albums yet.</p>')+'</div>'
@@ -282,7 +289,7 @@ function showView(v){
     +'<h2>2. Connect</h2><p class="sub">Status: '+(token?"<b>Connected</b>":"Not connected")+'</p><div class="topbar"><button class="btn green" onclick="connectSpotify()">Connect with Spotify</button><button class="btn ghost" onclick="disconnectSpotify()">Disconnect</button></div>'
     +'<h2>Or paste an access token</h2><p class="sub">For testing only — get a token from the Spotify Web API Console. Tokens expire after about an hour.</p><div class="topbar"><input id="tokenInput" placeholder="Paste Spotify access token" value="'+esc(token)+'"><button class="btn" onclick="saveToken()">Save token &amp; load library</button></div>'
     +'<h2>Devices</h2><p class="sub">Playback goes to your active Spotify device. Open Spotify on your phone (for Joel: Galaxy A17 5G, SM-A176B) first, then pick a device below.</p><div id="deviceList"></div><button class="btn ghost" onclick="loadDevices()">Refresh devices</button>'
-    +'<h2>About</h2><p class="sub">Xgo Music v2 v1.0.0 — US$19 one-off. Xgo is not Spotify, and is not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB. Music, podcasts, episodes and audiobooks are Spotify\'s catalogue, played via Spotify.</p>';
+    +'<h2>About</h2><p class="sub">Xgo Music v2 v1.0.0 — A$20/month subscription. Xgo is not Spotify, and is not affiliated with or endorsed by Spotify. Spotify is a trademark of Spotify AB. Music, podcasts, episodes and audiobooks are Spotify\'s catalogue, played via Spotify.</p>';
     loadDevices();
   }
 }
